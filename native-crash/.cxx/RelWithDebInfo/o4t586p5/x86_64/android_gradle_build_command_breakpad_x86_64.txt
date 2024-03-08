@@ -1,0 +1,7 @@
+Executable : D:\android-sdk-windows\cmake\3.18.1\bin\ninja.exe
+arguments : 
+-C
+L:\MyHttp\Crash\native-crash\.cxx\RelWithDebInfo\o4t586p5\x86_64
+breakpad
+jvmArgs : 
+

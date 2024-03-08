@@ -1,0 +1,142 @@
+[
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\crash_generation\\crash_generation_client.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\crash_generation\\crash_generation_client.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\crash_generation\\crash_generation_client.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\dump_writer_common\\thread_info.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\dump_writer_common\\thread_info.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\dump_writer_common\\thread_info.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\dump_writer_common\\ucontext_reader.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\dump_writer_common\\ucontext_reader.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\dump_writer_common\\ucontext_reader.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\handler\\exception_handler.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\handler\\exception_handler.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\handler\\exception_handler.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\handler\\minidump_descriptor.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\handler\\minidump_descriptor.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\handler\\minidump_descriptor.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\log\\log.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\log\\log.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\log\\log.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\microdump_writer\\microdump_writer.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\microdump_writer\\microdump_writer.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\microdump_writer\\microdump_writer.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\minidump_whole_writer\\minidump_whole_track_writer.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_whole_writer\\minidump_whole_track_writer.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_whole_writer\\minidump_whole_track_writer.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\minidump_writer\\linux_dumper.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_writer\\linux_dumper.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_writer\\linux_dumper.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\minidump_writer\\linux_ptrace_dumper.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_writer\\linux_ptrace_dumper.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_writer\\linux_ptrace_dumper.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\linux\\minidump_writer\\minidump_writer.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_writer\\minidump_writer.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\linux\\minidump_writer\\minidump_writer.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\client\\minidump_file_writer.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\minidump_file_writer.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\client\\minidump_file_writer.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\convert_UTF.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\convert_UTF.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\convert_UTF.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\linux\\elfutils.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\elfutils.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\elfutils.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\linux\\file_id.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\file_id.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\file_id.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\linux\\guid_creator.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\guid_creator.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\guid_creator.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\linux\\linux_libc_support.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\linux_libc_support.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\linux_libc_support.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\linux\\memory_mapped_file.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\memory_mapped_file.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\memory_mapped_file.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\linux\\safe_readlink.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\safe_readlink.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\safe_readlink.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\md5.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\md5.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\md5.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\string_conversion.cc.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\string_conversion.cc",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\string_conversion.cc"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\third_party\\utils\\android_version_utils.cpp.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\android_version_utils.cpp",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\android_version_utils.cpp"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\third_party\\utils\\crash_info_utils.cpp.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\crash_info_utils.cpp",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\crash_info_utils.cpp"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\third_party\\utils\\libbacktrace\\libbacktrace_utils.cpp.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\libbacktrace\\libbacktrace_utils.cpp",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\libbacktrace\\libbacktrace_utils.cpp"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\third_party\\utils\\libunwind\\libunwind_utils.cpp.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\libunwind\\libunwind_utils.cpp",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\libunwind\\libunwind_utils.cpp"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\third_party\\utils\\ndk_dlopen\\dlopen.c.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\ndk_dlopen\\dlopen.c",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\third_party\\utils\\ndk_dlopen\\dlopen.c"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang++.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\breakpad.cpp.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\breakpad.cpp",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\breakpad.cpp"
+},
+{
+  "directory": "L:/MyHttp/Crash/native-crash/.cxx/RelWithDebInfo/o4t586p5/x86",
+  "command": "D:\\android-sdk-windows\\ndk\\21.4.7075529\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=i686-none-linux-android16 --gcc-toolchain=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64 --sysroot=D:/android-sdk-windows/ndk/21.4.7075529/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dbreakpad_EXPORTS -IL:/MyHttp/Crash/native-crash/src/main/cpp/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -mstackrealign -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O2 -g -DNDEBUG -fPIC -o CMakeFiles\\breakpad.dir\\common\\linux\\breakpad_getcontext.S.o -c L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\breakpad_getcontext.S",
+  "file": "L:\\MyHttp\\Crash\\native-crash\\src\\main\\cpp\\common\\linux\\breakpad_getcontext.S"
+}
+]

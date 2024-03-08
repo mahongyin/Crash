@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="example.simple.spiderman">
+
+    <application
+        android:name=".App"
+        android:debuggable="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <!--钉钉-->
+        <meta-data
+            android:name="dd_token"
+            android:value="715582f546a610d5d837f4b65b23358dcb7fcbe20a95143744bf4f9834ccfca1" />
+        <!--企业微信-->
+        <meta-data
+            android:name="wx_token"
+            android:value="21123499-4881-406a-8272-ff7f753ffe7d" />
+        <!--飞书-->
+        <meta-data
+            android:name="fs_token"
+            android:value="8738aec0-3ebd-4015-8245-da589d3520fb" />
+        <!--crash时是否 杀掉进程-->
+        <meta-data
+            android:name="crash_kill"
+            android:value="false" />
+        <meta-data
+            android:name="crash_show"
+            android:value="true" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".TestActivity" />
+    </application>
+
+</manifest>

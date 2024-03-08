@@ -1,0 +1,6 @@
+include ':app'
+include ':crash'
+include ':crash-no-op'
+include ':crash-callback'
+include ':crash-libs'
+include ':native-crash'

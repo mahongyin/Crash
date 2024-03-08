@@ -1,0 +1,2 @@
+ninja: Entering directory `L:\MyHttp\Crash\native-crash\.cxx\RelWithDebInfo\o4t586p5\x86'
+ninja: no work to do.

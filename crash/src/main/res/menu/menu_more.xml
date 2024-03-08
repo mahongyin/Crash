@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_copy_text"
+        android:title="@string/simpleCopyText" />
+    <item
+        android:id="@+id/menu_share_text"
+        android:title="@string/simpleShareText" />
+    <item
+        android:id="@+id/menu_share_image"
+        android:title="@string/simpleShareImage" />
+    <item
+        android:id="@+id/menu_share_dd"
+        android:title="@string/dingding" />
+    <item
+        android:id="@+id/menu_share_wx"
+        android:title="@string/weixin" />
+    <item
+        android:id="@+id/menu_share_fs"
+        android:title="@string/feishu" />
+</menu>

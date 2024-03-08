@@ -21,16 +21,15 @@ import com.simple.spiderman.R;
 
 @SuppressLint("StaticFieldLeak")
 public class SpiderMan implements Thread.UncaughtExceptionHandler {
+    private Context mContext;
+    private static SpiderMan sInstance;
 
-    public static final String TAG = "SpiderMan";
+    private int mThemeId = R.style.SpiderManTheme_Dark;
 
-    private static Context mContext;
+    private OnCrashListener mOnCrashListener;
 
-    private static int mThemeId = R.style.SpiderManTheme_Dark;
-
-    private static OnCrashListener mOnCrashListener;
-
-    private SpiderMan() {
+    private SpiderMan(Context context) {
+        mContext = context;
         //捕获1
         Thread.setDefaultUncaughtExceptionHandler(this);
 
@@ -53,20 +52,25 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
                 }
             }
         });
-
-    }
-
-    protected static void init(Context context) {
-        mContext = context;
         // 加上native崩溃
         initNativeCrash();
-        new SpiderMan();
+    }
+
+    public static SpiderMan initCrash(Context context) {
+        if (sInstance == null) {
+            synchronized (SpiderMan.class){
+                if (sInstance == null){
+                    sInstance= new SpiderMan(context);
+                }
+            }
+        }
+        return sInstance;
     }
 
     /**
      * native不理想的话 后续去掉这里吧
      */
-    private static void initNativeCrash() {
+    private void initNativeCrash() {
         //发生native异常时:回调异常信息
         BaByteBreakpad.getInstance().initBreakpad(new NativeCrashInfoCallback() {
             @Override
@@ -102,14 +106,12 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
     @Override
     public void uncaughtException(Thread t, @NonNull Throwable ex) {
         Log.e("Crash", "捕获线程: " + t.getName());
-        if (allowShow(mContext)) {
-            show(ex);
-        }
         //回调异常
         callbackCrash(t, ex);
     }
 
     private void callbackCrash(Thread t, Throwable ex) {
+        show(ex);
         if (mOnCrashListener != null) {
             //Throwable cause = ex.getCause();
             mOnCrashListener.onCrash(t, ex);
@@ -118,44 +120,42 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         if (allowKillApp(mContext)) {
             //杀掉App进程
             SpiderManUtils.killApp();
-        } else {
-            //让当前线程恢复运行
-            // keepLive();
         }
     }
 
-    public static void setTheme(@StyleRes int themeId) {
+    public SpiderMan setTheme(@StyleRes int themeId) {
         mThemeId = themeId;
+        return this;
     }
 
-    protected static int getThemeId() {
+    protected int getThemeId() {
         return mThemeId;
     }
 
     /**
      * 启动显示
      */
-    private static void handleException(CrashModel model) {
+    private void handleException(CrashModel model) {
         Intent intent = new Intent(getContext(), CrashActivity.class);
         intent.putExtra(CrashActivity.CRASH_MODEL, model);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         mContext.startActivity(intent);
     }
 
-    public static void show(Throwable e) {
+    public void show(Throwable e) {
         //显示异常信息 activity
         CrashModel model = SpiderManUtils.parseCrash(mContext, e);
         handleException(model);
     }
 
-    public static Context getContext() {
+    private Context getContext() {
         if (mContext == null) {
             throw new NullPointerException("Please call init method in Application onCreate");
         }
         return mContext;
     }
 
-    public static void setOnCrashListener(OnCrashListener listener) {
+    public void setOnCrashListener(OnCrashListener listener) {
         mOnCrashListener = listener;
     }
 
@@ -164,26 +164,13 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
     }
 
 
-    private boolean allowKillApp(Context mContext) {
+    private boolean allowKillApp(@NonNull Context mContext) {
         //默认 kill
         boolean allow = true;
         try {
             ApplicationInfo appInfo = mContext.getPackageManager()
                     .getApplicationInfo(mContext.getPackageName(), PackageManager.GET_META_DATA);
             allow = appInfo.metaData.getBoolean("crash_kill");
-        } catch (PackageManager.NameNotFoundException e) {
-            e.printStackTrace();
-        }
-        return allow;
-    }
-
-    private boolean allowShow(Context mContext) {
-        //默认 显示
-        boolean allow = true;
-        try {
-            ApplicationInfo appInfo = mContext.getPackageManager()
-                    .getApplicationInfo(mContext.getPackageName(), PackageManager.GET_META_DATA);
-            allow = appInfo.metaData.getBoolean("crash_show");
         } catch (PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }

@@ -98,10 +98,6 @@ android:value="8738aec0-3ebd-4015-8245-da589d3520fb" />
 <meta-data
 android:name="crash_kill"
 android:value="true" />
-<!--crash时是显示activity-->
-<meta-data
-android:name="crash_show"
-android:value="true" />
     ...
 application/>
 ## 冲突

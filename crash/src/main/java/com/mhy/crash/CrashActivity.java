@@ -56,7 +56,7 @@ public class CrashActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setTheme(SpiderMan.getThemeId());
+        setTheme(SpiderMan.initCrash(this).getThemeId());
         setContentView(R.layout.activity_crash);
         model = getIntent().getParcelableExtra(CRASH_MODEL);
         if (model == null) {

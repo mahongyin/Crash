@@ -13,13 +13,14 @@ import com.mhy.crash.utils.SpiderManUtils;
 @SuppressLint("StaticFieldLeak")
 public class SpiderMan implements Thread.UncaughtExceptionHandler {
 
-    private static Context mContext;
-
-    private static OnCrashListener mOnCrashListener;
+    private Context mContext;
+    private static SpiderMan sInstance;
+    private OnCrashListener mOnCrashListener;
 // 已存在的异常处理器
 //    private static Thread.UncaughtExceptionHandler mOldHandler;
 
-    private SpiderMan() {
+    private SpiderMan(Context context) {
+        mContext = context;
         Looper looper;
         looper = Looper.myLooper();
         if (looper == null) {
@@ -47,11 +48,16 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         Thread.setDefaultUncaughtExceptionHandler(this);
     }
 
-    protected static void init(Context context) {
-        mContext = context;
-        new SpiderMan();
+    public static SpiderMan initCrash(Context context) {
+        if (sInstance == null) {
+            synchronized (SpiderMan.class){
+                if (sInstance == null){
+                    sInstance= new SpiderMan(context);
+                }
+            }
+        }
+        return sInstance;
     }
-
     /**
      * 系统默认的处理
      */
@@ -99,14 +105,20 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         }
     }
 
-    public static Context getContext() {
+    private Context getContext() {
         if (mContext == null) {
             throw new NullPointerException("Please call init method in Application onCreate");
         }
         return mContext;
     }
+    public void setTheme(int themeId) {
 
-    public static void setOnCrashListener(OnCrashListener listener) {
+    }
+
+    public void show(Throwable e) {
+
+    }
+    public void setOnCrashListener(OnCrashListener listener) {
         mOnCrashListener = listener;
     }
 
@@ -117,7 +129,7 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         void onCrash(Thread t, Throwable ex);
     }
 
-    private static boolean allowKillApp(Context mContext) {
+    private boolean allowKillApp(Context mContext) {
         boolean allow = false;
         try {
             ApplicationInfo appInfo = mContext.getPackageManager()

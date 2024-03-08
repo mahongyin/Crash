@@ -17,10 +17,9 @@ public class App extends Application {
         super.onCreate();
 
         //更改主题颜色
-        SpiderMan.setTheme(R.style.SpiderManTheme_Dark);
-
-        //回调crash
-        SpiderMan.setOnCrashListener(new SpiderMan.OnCrashListener() {
+        SpiderMan.initCrash(this)
+                .setTheme(R.style.SpiderManTheme_Dark)
+                .setOnCrashListener(new SpiderMan.OnCrashListener() {
             @Override
             public void onCrash(Thread t, Throwable ex) {
                 saveCrash(t, ex);

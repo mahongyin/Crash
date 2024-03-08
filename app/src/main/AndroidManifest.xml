@@ -26,9 +26,6 @@
         <meta-data
             android:name="crash_kill"
             android:value="false" />
-        <meta-data
-            android:name="crash_show"
-            android:value="true" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

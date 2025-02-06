@@ -35,6 +35,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".MainAct"/>
+        <activity android:name=".SecondAct" />
+        <activity android:name=".LifecycleExceptionActivity" />
         <activity android:name=".TestActivity" />
     </application>
 

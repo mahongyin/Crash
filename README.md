@@ -2,6 +2,9 @@
 
 [![](https://jitpack.io/v/simplepeng/SpiderMan.svg)](https://jitpack.io/#simplepeng/SpiderMan)![MIT](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square) ![](https://img.shields.io/badge/API-14%2B-brightgreen?style=flat-square) ![](https://img.shields.io/badge/Size-40k-yellow?style=flat-square) ![](https://img.shields.io/badge/Author-simplepeng-red?style=flat-square)
 
+特别注意： 当view的measure,layout,draw，以及recyclerview的bindviewholder 方法抛出异常时
+会导致 viewrootimpl挂掉，黑屏。要截到抛出异常的ViewRootImpl，
+[具体参考](https://github.com/android-notes/SwissArmyKnife/blob/master/saklib/src/main/java/com/wanjian/sak/system/traversals/ViewTraversalsCompact.java)
 
 SpiderMan能为您做的事：
 
@@ -210,3 +213,110 @@ native_crash          : 'io.github.BAByte:native-crash:1.0.6',   已载入mhy �
 * v1.0.1： 去除 allowBackup，label
 * v1.0.0： 首次上传
 
+
+
+
+
+
+
+
+
+
+
+https://github.com/iqiyi/xCrash
+
+xCrash 能为安卓 app 提供捕获 java 崩溃，native 崩溃和 ANR 的能力。不需要 root 权限或任何系统权限。
+
+xCrash 能在 app 进程崩溃或 ANR 时，在你指定的目录中生成一个 tombstone 文件（格式与安卓系统的 tombstone 文件类似）。
+
+xCrash 已经在 [爱奇艺](http://www.iqiyi.com/) 的不同平台（手机，平板，电视）的很多安卓 app（包括爱奇艺视频）中被使用了很多年。
+
+- 支持 Android 4.1 - 11（API level 16 - 30）。
+- 支持 armeabi-v7a，arm64-v8a，x86 和 x86_64。
+- 捕获 java 崩溃，native 崩溃和 ANR。
+- 获取详细的进程、线程、内存、FD、网络统计信息。
+- 通过正则表达式设置需要获取哪些线程的信息。
+- 不需要 root 权限或任何系统权限。
+
+## 使用
+
+
+
+#### 1. 增加依赖。
+
+
+
+```
+dependencies {
+    implementation 'com.iqiyi.xcrash:xcrash-android-lib:3.1.0'
+}
+```
+
+
+
+#### 2. 指定一个或多个你需要的 ABI。
+
+
+
+```
+android {
+    defaultConfig {
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+    }
+}
+```
+
+
+
+#### 3. 初始化 xCrash。
+
+
+
+> Java
+
+```
+public class MyCustomApplication extends Application {
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        
+        xcrash.XCrash.init(this);
+    }
+}
+```
+
+
+
+> Kotlin
+
+```
+class MyCustomApplication : Application() {
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+
+        xcrash.XCrash.init(this)
+    }
+}
+```
+
+
+
+Tombstone 文件默认将被写入到 `Context#getFilesDir() + "/tombstones"` 目录。（通常在： `/data/data/PACKAGE_NAME/files/tombstones`）
+
+在 [xcrash_sample](https://github.com/iqiyi/xCrash/blob/master/xcrash_sample) 文件夹中，有一个更实际和复杂的示例 app。
+
+## 构建
+
+
+
+#### 编译 xCrash AAR 库:
+
+
+
+```shell
+./gradlew :xcrash_lib:build
+```

@@ -58,9 +58,9 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
 
     public static SpiderMan initCrash(Context context) {
         if (sInstance == null) {
-            synchronized (SpiderMan.class){
-                if (sInstance == null){
-                    sInstance= new SpiderMan(context);
+            synchronized (SpiderMan.class) {
+                if (sInstance == null) {
+                    sInstance = new SpiderMan(context);
                 }
             }
         }
@@ -102,10 +102,44 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
 
     }
 
+    /**
+     * viewrootimpl抛出异常会导致Choreographer挂掉
+     */
+    private static void isChoreographerException(Throwable e) {
+        if (e == null) {
+            return;
+        }
+        StackTraceElement[] elements = e.getStackTrace();
+        if (elements == null) {
+            return;
+        }
+
+        for (int i = elements.length - 1; i > -1; i--) {
+            if (elements.length - i > 20) {
+                return;
+            }
+            StackTraceElement element = elements[i];
+            if ("android.view.Choreographer".equals(element.getClassName())
+                    && "Choreographer.java".equals(element.getFileName())
+                    && "doFrame".equals(element.getMethodName())) {
+                // 黑屏无法正常使用， 杀掉当前进程/杀掉黑屏的Activity/清栈
+                SpiderManUtils.killApp();
+                return;
+            }
+        }
+    }
+
 
     @Override
     public void uncaughtException(Thread t, @NonNull Throwable ex) {
         Log.e("Crash", "捕获线程: " + t.getName());
+        if (t == Looper.getMainLooper().getThread()) {
+            //主线程
+            Log.e("Crash", "主线程异常: " + ex.getMessage());
+        } else {
+            //子线程
+            Log.e("Crash", "子线程异常: " + ex.getMessage());
+        }
         //回调异常
         callbackCrash(t, ex);
     }
@@ -116,6 +150,9 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
             //Throwable cause = ex.getCause();
             mOnCrashListener.onCrash(t, ex);
         }
+        //viewrootimpl抛出异常会导致Choreographer挂掉
+        isChoreographerException(ex);
+
         //结束进程之前可以把你程序的注销或者退出代码放在这段代码之前
         if (allowKillApp(mContext)) {
             //杀掉App进程
@@ -139,6 +176,7 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         Intent intent = new Intent(getContext(), CrashActivity.class);
         intent.putExtra(CrashActivity.CRASH_MODEL, model);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);//清栈
         mContext.startActivity(intent);
     }
 

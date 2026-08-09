@@ -255,7 +255,7 @@ public class CrashActivity extends AppCompatActivity {
             return null;
         }
         String path = SpiderManUtils.getCachePath(this.getApplicationContext());
-        File imageFile = new File(path, "SpiderMan-" + df.format(model.getTime()) + ".png");
+        File imageFile = new File(path, "HYCrash-" + df.format(model.getTime()) + ".png");
         try {
             FileOutputStream out = new FileOutputStream(imageFile);
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);

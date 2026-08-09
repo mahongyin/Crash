@@ -7,12 +7,13 @@
     tools:context=".MainActivity">
 
     <Button
-        android:text="jni崩溃"
+        android:text="jniCrash"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         android:id="@+id/jniCrash"
+        android:textAllCaps="false"
         android:layout_width="100dp"
         android:layout_height="100dp"/>
 

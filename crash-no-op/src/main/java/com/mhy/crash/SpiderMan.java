@@ -4,7 +4,7 @@ import android.content.Context;
 
 public class SpiderMan {
     private static SpiderMan sInstance;
-    public static final String TAG = "SpiderMan";
+    public static final String TAG = "HYCrash";
 
     private SpiderMan(Context context) {
     }

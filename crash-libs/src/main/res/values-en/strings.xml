@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simpleAppName">SpiderMan</string>
+    <string name="simpleAppName">HYCrash</string>
     <string name="simpleTitle">Crash Info Display</string>
     <string name="simpleCopyText">Copy Text</string>
     <string name="simpleShareText">Share Text</string>

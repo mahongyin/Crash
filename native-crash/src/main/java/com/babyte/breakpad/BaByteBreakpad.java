@@ -99,7 +99,7 @@ public class BaByteBreakpad {
 //            sb.clear();
 //        }
 //    }
-    private void formatPrint(String tAG, String msg) {
+    private void formatPrint(String tag, String msg) {
         StringBuilder sb = new StringBuilder();
         int i = 1;
         try (BufferedReader reader = new BufferedReader(new StringReader(msg))) {
@@ -110,7 +110,7 @@ public class BaByteBreakpad {
                 sb.append('\n');
                 if (i >= LOG_MAX_LENGTH) {
                     i = 1;
-                    Log.e(tAG, " \n" + sb.toString());
+                    Log.e(tag, " \n" + sb.toString());
                     sb.setLength(0);
                 }
             }
@@ -120,7 +120,7 @@ public class BaByteBreakpad {
         }
 
         if (sb.length() > 0) {
-            Log.e(tAG, " \n" + sb.toString());
+            Log.e(tag, " \n" + sb.toString());
             sb.setLength(0);
         }
     }

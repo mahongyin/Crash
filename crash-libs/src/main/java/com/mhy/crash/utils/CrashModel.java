@@ -5,7 +5,9 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
 
+import androidx.annotation.Keep;
 
+@Keep
 public class CrashModel implements Parcelable {
 
     /**
@@ -61,6 +63,7 @@ public class CrashModel implements Parcelable {
     protected CrashModel(Parcel in) {
         ex = (Throwable) in.readSerializable();
         exceptionMsg = in.readString();
+        packageName = in.readString();
         className = in.readString();
         fileName = in.readString();
         methodName = in.readString();
@@ -101,6 +104,9 @@ public class CrashModel implements Parcelable {
 
     public void setExceptionMsg(String exceptionMsg) {
         this.exceptionMsg = exceptionMsg;
+    }
+    public void setPackageName(String packageName) {
+        this.packageName = packageName;
     }
 
     public String getClassName() {
@@ -192,6 +198,7 @@ public class CrashModel implements Parcelable {
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeSerializable(ex);
         dest.writeString(exceptionMsg);
+        dest.writeString(packageName);
         dest.writeString(className);
         dest.writeString(fileName);
         dest.writeString(methodName);
@@ -203,6 +210,7 @@ public class CrashModel implements Parcelable {
         dest.writeString(versionName);
     }
 
+    @Keep
     public static class Device implements Parcelable {
         //设备名
         private String model = Build.MODEL;
@@ -270,6 +278,17 @@ public class CrashModel implements Parcelable {
             dest.writeString(version);
             dest.writeString(release);
             dest.writeString(cpuAbi);
+        }
+
+        @Override
+        public String toString() {
+            return "Device{" +
+                    "model='" + model + '\'' +
+                    ", brand='" + brand + '\'' +
+                    ", version='" + version + '\'' +
+                    ", release='" + release + '\'' +
+                    ", cpuAbi='" + cpuAbi + '\'' +
+                    '}';
         }
     }
 

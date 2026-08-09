@@ -28,6 +28,7 @@ public class SpiderManUtils {
             if (ex.getCause() != null) {
                 ex = ex.getCause();
             }
+            model.setPackageName(context.getPackageName());
             model.setExceptionMsg(ex.getMessage());
             StringWriter sw = new StringWriter();
             PrintWriter pw = new PrintWriter(sw);

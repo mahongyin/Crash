@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="simpleAppName">SpiderMan</string>
+    <string name="simpleAppName">HYCrash</string>
     <string name="simpleTitle">崩溃信息展示</string>
     <string name="simpleCopyText">拷贝文本</string>
     <string name="simpleShareText">分享文本</string>

@@ -7,7 +7,7 @@ buildscript {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.2.0'
+        classpath 'com.android.tools.build:gradle:7.4.2'
 		//classpath "org.jetbrains.dokka:dokka-gradle-plugin:1.4.10.2"
     }
 }
@@ -15,9 +15,9 @@ buildscript {
 allprojects {
     repositories {
         google()
-        maven{
-            allowInsecureProtocol = true
-            url 'http://a1000.top:8082/artifactory/maven/'}
+//        maven{
+//            allowInsecureProtocol = true
+//            url 'http://a1000.top:8082/artifactory/maven/'}
         mavenCentral()
         maven { url 'https://jitpack.io' }
         jcenter()

@@ -44,6 +44,7 @@ import java.util.Locale;
 public class CrashActivity extends AppCompatActivity {
 
     public static final String CRASH_MODEL = "crash_model";
+    public static final String CRASH_FILE_PATH = "crash_file_path";
 
     private final SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd_HH:mm",
             Locale.getDefault());
@@ -52,6 +53,7 @@ public class CrashActivity extends AppCompatActivity {
 
     private ScrollView sScrollView;
     private ViewGroup sToolbar;
+    private boolean isHistoryMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +62,13 @@ public class CrashActivity extends AppCompatActivity {
         setContentView(R.layout.activity_crash);
         model = getIntent().getParcelableExtra(CRASH_MODEL);
         if (model == null) {
+            // 历史记录模式：从日志文件读取内容展示
+            String filePath = getIntent().getStringExtra(CRASH_FILE_PATH);
+            model = SpiderManUtils.parseModelFromFile(filePath);
+            isHistoryMode = true;
+        }
+        if (model == null) {
+            finish();
             return;
         }
         Log.e("SpiderMan", Log.getStackTraceString(model.getEx()));
@@ -154,6 +163,9 @@ public class CrashActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(fsToken)) {
             menu.getMenu().findItem(R.id.menu_share_fs).setVisible(false);
         }
+        if (isHistoryMode){
+            menu.getMenu().findItem(R.id.menu_history_text).setVisible(false);
+        }
         menu.show();
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override
@@ -198,6 +210,8 @@ public class CrashActivity extends AppCompatActivity {
                             "https://open.feishu.cn/open-apis/bot/v2/hook/" + fsToken,
                             "{\"msg_type\":\"text\",\"content\":{\"text\":\"" + text + "\"}}",
                             httpCallback);
+                } else if (id == R.id.menu_history_text) {
+                    startActivity(new Intent(CrashActivity.this, CrashHistoryActivity.class));
                 }
                 return true;
             }

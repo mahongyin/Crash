@@ -22,7 +22,7 @@ public class App extends Application {
                 .setOnCrashListener(new SpiderMan.OnCrashListener() {
             @Override
             public void onCrash(Thread t, Throwable ex) {
-                saveCrash(t, ex);
+                //saveCrash(t, ex);
             }
         });
 

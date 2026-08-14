@@ -154,18 +154,18 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         saveCrash(mContext, ex);
         show(ex);//清栈
         //viewrootimpl抛出异常会导致Choreographer挂掉
-//        isChoreographerException(ex);
+        isChoreographerException(ex);
 //        //结束进程之前可以把你程序的注销或者退出代码放在这段代码之前
-//        if (allowKillApp(mContext)) {
-//            //杀掉App进程
-//            SpiderManUtils.killApp();
-//        }
+        if (allowKillApp(mContext)) {
+            //杀掉App进程
+            SpiderManUtils.killApp();
+        }
     }
     private void saveCrash(Context context, Throwable ex) {
         // 额外的功能 如果想自己保存
         CrashModel model = SpiderManUtils.parseCrash(context, ex);
         String time = String.valueOf(System.currentTimeMillis());
-        String logPath = context.getCacheDir().getAbsolutePath() + File.separator + "Hcrash" + File.separator + "log-" + time + ".txt";
+        String logPath = context.getCacheDir().getAbsolutePath() + File.separator + CrashHistoryActivity.HISTORY_DIR + File.separator + "log-" + time + ".txt";
         String text = SpiderManUtils.getShareText(context, model);
         SpiderManUtils.saveTextToFile(text, logPath);
     }

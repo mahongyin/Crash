@@ -19,6 +19,8 @@
     <string name="simplePermissionSd">请授予SD卡权限才能分享图片</string>
     <string name="simpleShare">分享</string>
     <string name="simpleHistory">历史记录</string>
+    <string name="simpleHistoryTitle">崩溃历史记录</string>
+    <string name="simpleHistoryEmpty">暂无崩溃记录</string>
     <string name="simpleNoSdCard">未插入sd卡</string>
     <string name="simpleImageNotExist">图片文件不存在</string>
     <string name="simpleShareTo">分享到: </string>

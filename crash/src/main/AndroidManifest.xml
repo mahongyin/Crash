@@ -19,6 +19,7 @@
         </provider>
 
         <activity android:name="com.mhy.crash.CrashActivity" />
+        <activity android:name="com.mhy.crash.CrashHistoryActivity" />
 
         <provider
             android:name="com.mhy.crash.SpiderManInitProvider"

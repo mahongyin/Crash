@@ -298,4 +298,9 @@ public class CrashActivity extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), textId, Toast.LENGTH_SHORT).show();
     }
 
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        finish();
+    }
 }

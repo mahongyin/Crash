@@ -9,7 +9,6 @@ import android.util.Log;
 
 import java.io.File;
 import java.io.FileWriter;
-import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.text.SimpleDateFormat;
@@ -132,8 +131,8 @@ public class SpiderManUtils {
      * 杀掉App进程
      */
     public static void killApp() {
-            Log.e("Crash","kill");
-            android.os.Process.killProcess(android.os.Process.myPid());
+        Log.e("Crash", "kill");
+        android.os.Process.killProcess(android.os.Process.myPid());
     }
 
     /**
@@ -196,17 +195,21 @@ public class SpiderManUtils {
     /**
      * 保存文本到文件
      */
-    public static void saveTextToFile(String text, File file) throws IOException {
-        FileWriter writer = new FileWriter(file);
-        writer.write(text);
-        writer.flush();
-        writer.close();
+    public static void saveTextToFile(String text, File file) {
+        try {
+            FileWriter writer = new FileWriter(file);
+            writer.write(text);
+            writer.flush();
+            writer.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**
      * 保存文本到文件
      */
-    public static void saveTextToFile(String text, String path) throws IOException {
+    public static void saveTextToFile(String text, String path) {
         File file = new File(path);
         saveTextToFile(text, file);
     }

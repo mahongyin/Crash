@@ -19,6 +19,8 @@ import com.mhy.crash.utils.CrashModel;
 import com.mhy.crash.utils.SpiderManUtils;
 import com.simple.spiderman.R;
 
+import java.io.File;
+
 @SuppressLint("StaticFieldLeak")
 public class SpiderMan implements Thread.UncaughtExceptionHandler {
     private Context mContext;
@@ -145,19 +147,27 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
     }
 
     private void callbackCrash(Thread t, Throwable ex) {
-        show(ex);
         if (mOnCrashListener != null) {
             //Throwable cause = ex.getCause();
             mOnCrashListener.onCrash(t, ex);
         }
+        saveCrash(mContext, ex);
+        show(ex);//清栈
         //viewrootimpl抛出异常会导致Choreographer挂掉
-        isChoreographerException(ex);
-
-        //结束进程之前可以把你程序的注销或者退出代码放在这段代码之前
-        if (allowKillApp(mContext)) {
-            //杀掉App进程
-            SpiderManUtils.killApp();
-        }
+//        isChoreographerException(ex);
+//        //结束进程之前可以把你程序的注销或者退出代码放在这段代码之前
+//        if (allowKillApp(mContext)) {
+//            //杀掉App进程
+//            SpiderManUtils.killApp();
+//        }
+    }
+    private void saveCrash(Context context, Throwable ex) {
+        // 额外的功能 如果想自己保存
+        CrashModel model = SpiderManUtils.parseCrash(context, ex);
+        String time = String.valueOf(System.currentTimeMillis());
+        String logPath = context.getCacheDir().getAbsolutePath() + File.separator + "Hcrash" + File.separator + "log-" + time + ".txt";
+        String text = SpiderManUtils.getShareText(context, model);
+        SpiderManUtils.saveTextToFile(text, logPath);
     }
 
     public SpiderMan setTheme(@StyleRes int themeId) {
@@ -176,7 +186,7 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         Intent intent = new Intent(getContext(), CrashActivity.class);
         intent.putExtra(CrashActivity.CRASH_MODEL, model);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);//清栈
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);//清栈
         mContext.startActivity(intent);
     }
 
@@ -201,18 +211,23 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         void onCrash(Thread t, Throwable ex);
     }
 
+    private int mAllowKillApp = -1;
 
     private boolean allowKillApp(@NonNull Context mContext) {
-        //默认 kill
-        boolean allow = true;
-        try {
-            ApplicationInfo appInfo = mContext.getPackageManager()
-                    .getApplicationInfo(mContext.getPackageName(), PackageManager.GET_META_DATA);
-            allow = appInfo.metaData.getBoolean("crash_kill");
-        } catch (PackageManager.NameNotFoundException e) {
-            e.printStackTrace();
+        if (mAllowKillApp == -1) {
+            //默认 kill
+            boolean allow = true;
+            try {
+                ApplicationInfo appInfo = mContext.getPackageManager()
+                        .getApplicationInfo(mContext.getPackageName(), PackageManager.GET_META_DATA);
+                allow = appInfo.metaData.getBoolean("crash_kill");
+            } catch (PackageManager.NameNotFoundException e) {
+                e.printStackTrace();
+            }
+            mAllowKillApp = allow ? 1 : 0;
+            return allow;
         }
-        return allow;
+        return mAllowKillApp == 1;
     }
 
 }

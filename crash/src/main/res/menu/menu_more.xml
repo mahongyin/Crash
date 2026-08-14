@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:id="@+id/menu_history_text"
+        android:title="@string/simpleHistory" />
+    <item
         android:id="@+id/menu_copy_text"
         android:title="@string/simpleCopyText" />
     <item
@@ -11,11 +14,11 @@
         android:title="@string/simpleShareImage" />
     <item
         android:id="@+id/menu_share_dd"
-        android:title="@string/dingding" />
+        android:title="@string/simpleDingding" />
     <item
         android:id="@+id/menu_share_wx"
-        android:title="@string/weixin" />
+        android:title="@string/simpleWeixin" />
     <item
         android:id="@+id/menu_share_fs"
-        android:title="@string/feishu" />
+        android:title="@string/simpleFeishu" />
 </menu>

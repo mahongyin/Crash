@@ -18,11 +18,12 @@
     <string name="simpleAllInfo">全部信息: </string>
     <string name="simplePermissionSd">请授予SD卡权限才能分享图片</string>
     <string name="simpleShare">分享</string>
+    <string name="simpleHistory">历史记录</string>
     <string name="simpleNoSdCard">未插入sd卡</string>
     <string name="simpleImageNotExist">图片文件不存在</string>
     <string name="simpleShareTo">分享到: </string>
     <string name="simpleCopied">拷贝成功</string>
-    <string name="dingding">钉钉机器人</string>
-    <string name="weixin">企业微信机器人</string>
-    <string name="feishu">飞书机器人</string>
+    <string name="simpleDingding">钉钉机器人</string>
+    <string name="simpleWeixin">企业微信机器人</string>
+    <string name="simpleFeishu">飞书机器人</string>
 </resources>

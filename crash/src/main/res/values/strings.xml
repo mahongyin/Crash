@@ -28,4 +28,5 @@
     <string name="simpleDingding">钉钉机器人</string>
     <string name="simpleWeixin">企业微信机器人</string>
     <string name="simpleFeishu">飞书机器人</string>
+    <string name="simpleShareed">已经分享过了。</string>
 </resources>

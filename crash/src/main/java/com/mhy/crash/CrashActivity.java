@@ -150,7 +150,9 @@ public class CrashActivity extends AppCompatActivity {
             Log.e("http", e.getMessage() + "");
         }
     };
-
+    private long lastDingTime = 0;
+    private long lastWxTime = 0;
+    private long lastFsTime = 0;
     private void showMenu(View v) {
         PopupMenu menu = new PopupMenu(CrashActivity.this, v);
         menu.inflate(R.menu.menu_more);
@@ -186,6 +188,11 @@ public class CrashActivity extends AppCompatActivity {
                 } else if (id == R.id.menu_share_image) {
                     shareImage();
                 } else if (id == R.id.menu_share_dd) {
+                    if (System.currentTimeMillis() - lastDingTime < 1000 * 120) {
+                        showToast(R.string.simpleShareed);
+                        return true;
+                    }
+                    lastDingTime = System.currentTimeMillis();
                     String crashText = getShareText(model);
 
                     HttpUtils.getInstance().postJson(
@@ -194,6 +201,11 @@ public class CrashActivity extends AppCompatActivity {
                                     "\"},\"at\": {\"atMobiles\": [],\"isAtAll\": false }}",
                             httpCallback);
                 } else if (id == R.id.menu_share_wx) {
+                    if (System.currentTimeMillis() - lastWxTime < 1000 * 120) {
+                        showToast(R.string.simpleShareed);
+                        return true;
+                    }
+                    lastWxTime = System.currentTimeMillis();
                     String crashText = getShareText(model);
                     HttpUtils.getInstance().postJson(
                             "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=" + wxToken,
@@ -201,6 +213,11 @@ public class CrashActivity extends AppCompatActivity {
                                     "\",\"mentioned_list\": [],\"mentioned_mobile_list\": []}}",
                             httpCallback);
                 } else if (id == R.id.menu_share_fs) {
+                    if (System.currentTimeMillis() - lastFsTime < 1000 * 120) {
+                        showToast(R.string.simpleShareed);
+                        return true;
+                    }
+                    lastFsTime = System.currentTimeMillis();
                     String crashText = getShareText(model);
                     //普通文本不能换行
                     String text = crashText.replaceAll("\\s"," ");

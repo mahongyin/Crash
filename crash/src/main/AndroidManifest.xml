@@ -2,7 +2,7 @@
     package="com.simple.spiderman">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
@@ -18,8 +18,19 @@
                 android:resource="@xml/spiderman_file_paths" />
         </provider>
 
-        <activity android:name="com.mhy.crash.CrashActivity" />
-        <activity android:name="com.mhy.crash.CrashHistoryActivity" />
+        <activity android:name="com.mhy.crash.CrashActivity"
+            android:taskAffinity="com.mhy.spiderman.crash"
+            android:excludeFromRecents="true"/>
+        <activity
+            android:name="com.mhy.crash.CrashHistoryActivity"
+            android:exported="true"
+            android:taskAffinity="com.mhy.spiderman.crash"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
 
         <provider
             android:name="com.mhy.crash.SpiderManInitProvider"

@@ -1,6 +1,7 @@
 package com.mhy.crash;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ListView;
@@ -8,6 +9,7 @@ import android.widget.SimpleAdapter;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.simple.spiderman.R;
@@ -43,7 +45,29 @@ public class CrashHistoryActivity extends AppCompatActivity {
 
         final ListView listView = findViewById(R.id.list_history);
         final TextView tvEmpty = findViewById(R.id.tv_empty);
-
+        final TextView tvTitle = findViewById(R.id.tv_title);
+        tvTitle.setOnLongClickListener(view -> {
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("确认清空崩溃历史记录吗？")
+                    .setMessage("清空后将无法恢复，是否继续？")
+                    .setPositiveButton("确认", (dialog, which) -> {
+                        // 清空缓存目录
+                        File dir = new File(getCacheDir().getAbsolutePath() + File.separator + HISTORY_DIR);
+                        if (dir.exists() && dir.isDirectory()) {
+                            File[] files = dir.listFiles();
+                            if (files != null) {
+                                for (File file : files) {
+                                    file.delete();
+                                }
+                            }
+                        }
+                        // 刷新页面
+                        recreate();
+                    })
+                    .setNegativeButton("取消", null)
+                    .show();
+            return true;
+        });
         File dir = new File(getCacheDir().getAbsolutePath() + File.separator + HISTORY_DIR);
         File[] files = dir.listFiles(new FileFilter() {
             @Override
@@ -106,5 +130,17 @@ public class CrashHistoryActivity extends AppCompatActivity {
             return String.format(Locale.getDefault(), "%.1fKB", size / 1024f);
         }
         return String.format(Locale.getDefault(), "%.1fMB", size / 1024f / 1024f);
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+        // 移除整个独立任务，避免残留 task 状态与主界面 task 交错，
+        // 触发 "Activity client record must not be null to execute transaction item" 崩溃
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            finishAndRemoveTask();
+        } else {
+            finish();
+        }
     }
 }

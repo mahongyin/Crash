@@ -247,9 +247,12 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
     public void addShortcut() {
         ShortcutManager mShortcutManager = mContext.getSystemService(ShortcutManager.class);
         Intent intent = new Intent(mContext, CrashHistoryActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         intent.setAction(Intent.ACTION_VIEW);
-        intent.setPackage(mContext.getPackageName());
+        // 配合 Manifest 中 CrashHistoryActivity 的独立 taskAffinity：
+        // 从快捷方式进入时始终在独立任务栈中重建，退出后彻底移除，
+        // 不与主界面 task 交错，避免 "Activity client record must not be null" 崩溃
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
         ShortcutInfo shortcutInfo1 = new ShortcutInfo.Builder(mContext, "HYCrash")
                 .setShortLabel("Crash日志")
                 .setLongLabel("Crash日志")

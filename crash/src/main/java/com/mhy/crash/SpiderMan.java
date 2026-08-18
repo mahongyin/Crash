@@ -5,11 +5,16 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.StyleRes;
 
 import com.babyte.breakpad.BaByteBreakpad;
@@ -20,6 +25,8 @@ import com.mhy.crash.utils.SpiderManUtils;
 import com.simple.spiderman.R;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 @SuppressLint("StaticFieldLeak")
 public class SpiderMan implements Thread.UncaughtExceptionHandler {
@@ -56,6 +63,9 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
         });
         // 加上native崩溃
         initNativeCrash();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
+            addShortcut();
+        }
     }
 
     public static SpiderMan initCrash(Context context) {
@@ -161,6 +171,7 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
             SpiderManUtils.killApp();
         }
     }
+
     private void saveCrash(Context context, Throwable ex) {
         // 额外的功能 如果想自己保存
         CrashModel model = SpiderManUtils.parseCrash(context, ex);
@@ -228,6 +239,45 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
             return allow;
         }
         return mAllowKillApp == 1;
+    }
+
+    private List<ShortcutInfo> shortcutList = new ArrayList<>();
+
+    @RequiresApi(api = Build.VERSION_CODES.N_MR1)
+    public void addShortcut() {
+        ShortcutManager mShortcutManager = mContext.getSystemService(ShortcutManager.class);
+        Intent intent = new Intent(mContext, CrashHistoryActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        intent.setAction(Intent.ACTION_VIEW);
+        intent.setPackage(mContext.getPackageName());
+        ShortcutInfo shortcutInfo1 = new ShortcutInfo.Builder(mContext, "HYCrash")
+                .setShortLabel("Crash日志")
+                .setLongLabel("Crash日志")
+                // intent 可以打开某个app，或者打开其他意图
+                .setIntent(intent)
+                // 显示一个Iocn
+                .setIcon(Icon.createWithResource(mContext, android.R.drawable.ic_delete))
+                .build();
+        shortcutList.add(shortcutInfo1);
+        // 获取可设置快捷图标的最大数量
+        int maxShortcutCount = mShortcutManager.getMaxShortcutCountPerActivity();
+        if (shortcutList.size() > maxShortcutCount) {
+            mShortcutManager.setDynamicShortcuts(shortcutList.subList(0, maxShortcutCount));
+        } else {
+            mShortcutManager.setDynamicShortcuts(shortcutList);
+        }
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.N_MR1)
+    public void disableShortcut() {
+        ShortcutManager mShortcutManager = mContext.getSystemService(ShortcutManager.class);
+        List<ShortcutInfo> pinnedShortcuts = mShortcutManager.getPinnedShortcuts();
+        List<String> shortcutIds = new ArrayList<>();
+        for (ShortcutInfo shortcutInfo : pinnedShortcuts) {
+            shortcutIds.add(shortcutInfo.getId());
+        }
+        mShortcutManager.disableShortcuts(shortcutIds, "打烊了");
+        //mShortcutManager.removeDynamicShortcuts(shortcutIds);
     }
 
 }

@@ -19,7 +19,7 @@
     <string name="simplePermissionSd">Please authorize sd card permissions</string>
     <string name="simpleShare">Share</string>
     <string name="simpleNoSdCard">Please insert SD card</string>
-    <string name="simpleImageNotExist">Image file does not exist</string>
+    <string name="simpleImageNotExist">file does not exist</string>
     <string name="simpleShareTo">ShareTo: </string>
     <string name="simpleCopied">Copy Success</string>
 </resources>

@@ -49,6 +49,7 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.3.1'
     implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
     implementation 'androidx.recyclerview:recyclerview:1.1.0'
+    implementation project(':native-app')
 
 //    debugImplementation "com.mhy:crash:1.1.0"
 //    releaseImplementation "com.mhy:crash-no-op:1.1.0"

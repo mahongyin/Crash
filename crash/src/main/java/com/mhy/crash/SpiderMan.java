@@ -39,6 +39,9 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
 
     private SpiderMan(Context context) {
         mContext = context;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
+            addShortcut();
+        }
         //捕获1
         Thread.setDefaultUncaughtExceptionHandler(this);
 
@@ -56,16 +59,17 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
                 try {
                     Looper.loop();
                 } catch (Throwable e) {
+//                    //Android 12+ 系统 Activity 事务异常：继续运行会因残留事务循环崩溃，直接杀进程
+//                    if (isSystemTransactionError(ex)) {
+//                        Log.e("Crash", "系统事务异常，无法安全恢复，直接杀掉进程: " + e.getMessage());
+//                        SpiderManUtils.killApp();
+//                        return;
+//                    }
                     //处理自己的逻辑  主线程
                     uncaughtException(Thread.currentThread(), e);
                 }
             }
         });
-        // 加上native崩溃
-        initNativeCrash();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
-            addShortcut();
-        }
     }
 
     public static SpiderMan initCrash(Context context) {
@@ -82,9 +86,9 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
     /**
      * native不理想的话 后续去掉这里吧
      */
-    private void initNativeCrash() {
+    public void initNativeCrash() {
         //发生native异常时:回调异常信息
-        BaByteBreakpad.getInstance().initBreakpad(new NativeCrashInfoCallback() {
+        BaByteBreakpad.getInstance().initBreakpad(mContext.getCacheDir().getAbsolutePath() + File.separator + CrashHistoryActivity.HISTORY_DIR, new NativeCrashInfoCallback() {
             @Override
             public void onCrashInfo(CrashInfo info) {
                 String path = info.getPath() != null ? info.getPath() : "dump minidump file failed";
@@ -108,10 +112,41 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
                 model.setVersionCode(SpiderManUtils.getVersionCode(mContext));
                 model.setVersionName(SpiderManUtils.getVersionName(mContext));
 
+                //onCrashInfo 回调运行在 breakpad 新建的 native 回调线程上。
+                //DumpCallback 会挂起非主线程崩溃线程保住进程，因此可直接在当前回调线程启动页面。
+                if ("main".equals(info.getCrashThreadName())) {
+                    //主线程 native 崩溃：主线程已被挂起/信号重抛杀进程，页面无法创建。
+                    //退化为"日志落盘"，崩溃后可从历史记录页面查看。
+                    saveCrash(model);
+                    return;
+                }
                 handleException(model);
+                //杀掉App进程
+                SpiderManUtils.killApp();
             }
         });
 
+    }
+
+    /**
+     * Android 12+ 系统 Activity 事务异常（如 "Activity client record must not be null"）
+     * 此类异常出现时系统事务状态已损坏，重启 Looper 会导致残留事务无限循环崩溃，
+     * 只能直接杀掉进程恢复。
+     */
+    private static boolean isSystemTransactionError(Throwable e) {
+        if (e == null) {
+            return false;
+        }
+        for (StackTraceElement element : e.getStackTrace()) {
+            String className = element.getClassName();
+            if (className != null && className.startsWith("android.app.servertransaction")) {
+                return true;
+            }
+        }
+        if (e.getCause() != null) {
+            return isSystemTransactionError(e.getCause());
+        }
+        return false;
     }
 
     /**
@@ -161,23 +196,28 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
             //Throwable cause = ex.getCause();
             mOnCrashListener.onCrash(t, ex);
         }
-        saveCrash(mContext, ex);
         show(ex);//清栈
+        //Android 12+ 系统 Activity 事务异常：继续运行会因残留事务循环崩溃，直接杀进程
+        if (isSystemTransactionError(ex)) {
+            Log.e("Crash", "系统事务异常，无法安全恢复，直接杀掉进程: " + ex.getMessage());
+            SpiderManUtils.killApp();
+            return;
+        }
         //viewrootimpl抛出异常会导致Choreographer挂掉
         isChoreographerException(ex);
 //        //结束进程之前可以把你程序的注销或者退出代码放在这段代码之前
-        if (allowKillApp(mContext)) {
+        //if (allowKillApp(mContext)) {
             //杀掉App进程
             SpiderManUtils.killApp();
-        }
+        //}
     }
 
-    private void saveCrash(Context context, Throwable ex) {
+    private void saveCrash(CrashModel model) {
         // 额外的功能 如果想自己保存
-        CrashModel model = SpiderManUtils.parseCrash(context, ex);
+        //CrashModel model = SpiderManUtils.parseCrash(context, ex);
         String time = String.valueOf(System.currentTimeMillis());
-        String logPath = context.getCacheDir().getAbsolutePath() + File.separator + CrashHistoryActivity.HISTORY_DIR + File.separator + "log-" + time + ".txt";
-        String text = SpiderManUtils.getShareText(context, model);
+        String logPath = mContext.getCacheDir().getAbsolutePath() + File.separator + CrashHistoryActivity.HISTORY_DIR + File.separator + "log-" + time + ".txt";
+        String text = SpiderManUtils.getShareText(mContext, model);
         SpiderManUtils.saveTextToFile(text, logPath);
     }
 
@@ -204,6 +244,7 @@ public class SpiderMan implements Thread.UncaughtExceptionHandler {
     public void show(Throwable e) {
         //显示异常信息 activity
         CrashModel model = SpiderManUtils.parseCrash(mContext, e);
+        saveCrash(model);
         handleException(model);
     }
 

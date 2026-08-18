@@ -1,0 +1,73 @@
+apply plugin: 'maven-publish'
+
+android {
+    //artifactory 加了这个就传上去了
+    publishing {
+        singleVariant("release") {
+            //使用apg插件里的？会包含源码和文档
+//            withSourcesJar()
+//            withJavadocJar()
+        }
+    }
+}
+//  获取项目名
+def projectName = rootProject.name  //分享git是取的项目名
+def projectDirName = rootProject.projectDir.name//def projectName =rootProject.rootDir.name//项目文件夹名
+
+def gitRepo = "github.com/mahongyin"
+def versionName = VERSION_NAME
+def groupName = 'io.github.mahongyin.'+projectName //自行分辨 用项目名还是目录名
+
+//  获取当前模块名
+def moduleName = project.name
+def moduleDirName = projectDir.name
+
+//发布插件 ./gradle publishMavenPublicationToMavenRepository
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {//在android{}里加了singleVariant("release")和名称对应吗
+                from components.release
+                //artifact androidSourcesJar //打包源码，去除这行打的包将看不到源码
+                version VERSION_NAME
+                artifactId moduleName
+                groupId groupName
+                description "lib is a auth with ${projectDir.name}"
+            }
+        }
+        repositories {
+            maven {
+                //上传到项目本地仓库
+                url '..\\localmaven' //MAVEN_URL //
+//                if (url.toString().startsWith("http")) {
+//                    allowInsecureProtocol = true
+//                    // 如果MAVEN_LOCAL_PATH是http，此处必须为true，如果是https，则可以删除此项
+//                    name = "artifactory"  //"nexus" 配置后在Gradle > Tasks > publishing 下会显示对应的名称，容易区分
+//                    url = uri(MAVEN_URL)
+//                    credentials {
+//                        username = MAVEN_USER
+//                        password = MAVEN_PASSWORD
+//                    }
+//                }
+            }
+        }
+//        repositories {
+//            maven {
+////                name 'mavenCentral'
+////                "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/"
+////                credentials {
+////                    username mavenCentralUsername
+////                    password mavenCentralPassword
+////                }
+//                url "./repo"
+//            }
+//        }
+    }
+}
+
+//如果VERSION_NAME 是-SNAPSHOT。删除localmaven目录下的snapshot
+task cleanLocalMaven(type: Delete) {
+    //if (VERSION_NAME.endsWith("-SNAPSHOT")) {
+    delete rootProject.file("localmaven")
+    //}
+}

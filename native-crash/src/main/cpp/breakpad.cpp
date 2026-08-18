@@ -54,6 +54,16 @@ bool DumpCallback(const google_breakpad::MinidumpDescriptor &descriptor,
 
     sem_post(&g_cat_java_crash_semaphore);
     sem_wait(&g_done_semaphore);
+    if (strncmp(cThreadName, "main", 4) == 0) {
+        // 主线程崩溃：主线程被挂起后消息循环停摆，崩溃页面无法创建，
+        // 直接返回让 SignalHandler 重抛信号杀掉进程（minidump 与日志已落盘）。
+        return succeeded;
+    }
+    // 非主线程崩溃：不让崩溃线程返回（返回会重抛信号杀死进程，页面无法显示）。
+    // 永久挂起崩溃线程保证进程存活，由 Java 回调线程直接启动崩溃页面。
+    for (;;) {
+        pause();
+    }
     return succeeded;
 }
 

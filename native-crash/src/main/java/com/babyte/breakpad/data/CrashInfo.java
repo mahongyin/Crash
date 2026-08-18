@@ -6,10 +6,23 @@ import androidx.annotation.Keep;
 public class CrashInfo {
 
     public CrashInfo(String path, String nativeInfo, String nativeThreadTrack, String jvmThreadTrack) {
+        this(path, nativeInfo, nativeThreadTrack, jvmThreadTrack, null);
+    }
+
+    public CrashInfo(String path, String nativeInfo, String nativeThreadTrack, String jvmThreadTrack, String crashThreadName) {
         this.path = path;
         this.nativeInfo = nativeInfo;
         this.nativeThreadTrack = nativeThreadTrack;
         this.jvmThreadTrack = jvmThreadTrack;
+        this.crashThreadName = crashThreadName;
+    }
+
+    public String getCrashThreadName() {
+        return crashThreadName;
+    }
+
+    public void setCrashThreadName(String crashThreadName) {
+        this.crashThreadName = crashThreadName;
     }
 
     public String getPath() {
@@ -58,4 +71,5 @@ public class CrashInfo {
     private String nativeInfo;
     private String nativeThreadTrack;
     private String jvmThreadTrack;
+    private String crashThreadName;
 }

@@ -70,6 +70,12 @@ public class MainActivity extends AppCompatActivity {
                 tv_buildType.append("Crash后的方法执行");
             }
         });
+        findViewById(R.id.btn_show4).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, com.babyte.banativecrash.MainActivity.class));
+            }
+        });
 
 
         button3.setOnClickListener(new View.OnClickListener() {

@@ -21,14 +21,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_native);
         //初始化
-        BaByteBreakpad.getInstance().initBreakpad(this.getCacheDir().getAbsolutePath(), new NativeCrashInfoCallback() {
-            @Override
-            public void onCrashInfo(CrashInfo info) {
-                BaByteBreakpad.getInstance().formatPrint("Crash", info);
-            }
-        });
+//        BaByteBreakpad.getInstance().initBreakpad(this.getCacheDir().getAbsolutePath(), new NativeCrashInfoCallback() {
+//            @Override
+//            public void onCrashInfo(CrashInfo info) {
+//                BaByteBreakpad.getInstance().formatPrint("Crash", info);
+//            }
+//        });
 
         Button jniButton = findViewById(R.id.jniCrash);
         jniButton.setOnClickListener(new View.OnClickListener() {

@@ -3,33 +3,33 @@ plugins {
     id 'maven-publish'
 }
 //def MAVEN_LOCAL_PATH ='http://tencent.a1000.top:8082/artifactory/local'
-def GROUP_ID = 'com.mhy'
-def ARTIFACT_ID = "crash-libs"//project.getName()
-def VERSION_NAME = '1.1.1'
-//artifactory私库直接执行这里
-afterEvaluate {
-    publishing {
-        publications {
-            release(MavenPublication) {
-                from components.release
-                groupId = GROUP_ID
-                artifactId = ARTIFACT_ID
-                version = VERSION_NAME
-            }
-        }
-        repositories {
-            maven {
-                allowInsecureProtocol true  // 如果MAVEN_LOCAL_PATH是http，此处必须为true，如果是https，则可以删除此项
-                name = "artifactory"  //"nexus" 配置后在Gradle > Tasks > publishing 下会显示对应的名称，容易区分
-                url = uri(MAVEN_URL)
-                credentials {
-                    username = MAVEN_USER
-                    password = MAVEN_PASSWORD
-                }
-            }
-        }
-    }
-}
+//def GROUP_ID = 'com.mhy'
+//def ARTIFACT_ID = "crash-libs"//project.getName()
+//def VERSION_NAME = '1.1.1'
+////artifactory私库直接执行这里
+//afterEvaluate {
+//    publishing {
+//        publications {
+//            release(MavenPublication) {
+//                from components.release
+//                groupId = GROUP_ID
+//                artifactId = ARTIFACT_ID
+//                version = VERSION_NAME
+//            }
+//        }
+//        repositories {
+//            maven {
+//                allowInsecureProtocol true  // 如果MAVEN_LOCAL_PATH是http，此处必须为true，如果是https，则可以删除此项
+//                name = "artifactory"  //"nexus" 配置后在Gradle > Tasks > publishing 下会显示对应的名称，容易区分
+//                url = uri(MAVEN_URL)
+//                credentials {
+//                    username = MAVEN_USER
+//                    password = MAVEN_PASSWORD
+//                }
+//            }
+//        }
+//    }
+//}
 //jitpack
 //afterEvaluate {
 //    publishing {
@@ -62,3 +62,5 @@ dependencies {
 
     implementation 'androidx.appcompat:appcompat:1.3.1'
 }
+
+apply from: '../artifactory.gradle'

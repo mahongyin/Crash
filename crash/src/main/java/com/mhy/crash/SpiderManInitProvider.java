@@ -19,7 +19,7 @@ public class SpiderManInitProvider extends ContentProvider {
         if (application == null) {
             application = SpiderManUtils.getApplicationByReflect();
         }
-        SpiderMan.initCrash(application);
+        SpiderMan.initCrash(application).initNativeCrash();
         return true;
     }
 

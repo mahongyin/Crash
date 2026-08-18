@@ -54,7 +54,8 @@ public class BaByteBreakpad {
                         new CrashInfo(miniDumpPath,
                                 crashInfo,
                                 nativeThreadTrack,
-                                getStack(crashThreadName)));
+                                getStack(crashThreadName),
+                                crashThreadName));
 
             }
         });
@@ -69,7 +70,8 @@ public class BaByteBreakpad {
                                 null,
                                 crashInfo,
                                 nativeThreadTrack,
-                                getStack(crashThreadName)));
+                                getStack(crashThreadName),
+                                crashThreadName));
             }
         });
     }

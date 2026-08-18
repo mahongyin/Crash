@@ -61,6 +61,8 @@ bool DumpCallback(const google_breakpad::MinidumpDescriptor &descriptor,
     }
     // 非主线程崩溃：不让崩溃线程返回（返回会重抛信号杀死进程，页面无法显示）。
     // 永久挂起崩溃线程保证进程存活，由 Java 回调线程直接启动崩溃页面。
+    // 非主线程崩溃后进程继续存活，但被挂起的崩溃线程可能持有锁（如 malloc 锁），进程状态不可信，存在二次崩溃可能。这是"要弹页面"的必然代价；
+    // 若你更看重稳定性，把 for(;;) pause(); 改回 return succeeded; 即恢复原行为。
     for (;;) {
         pause();
     }

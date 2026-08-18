@@ -15,15 +15,15 @@
         <!--钉钉-->
         <meta-data
             android:name="dd_token"
-            android:value="715582f546a610d5d837f4b65b23358dcb7fcbe20a95143744bf4f9834ccfca1" />
+            android:value="" />
         <!--企业微信-->
         <meta-data
             android:name="wx_token"
-            android:value="21123499-4881-406a-8272-ff7f753ffe7d" />
+            android:value="" />
         <!--飞书-->
         <meta-data
             android:name="fs_token"
-            android:value="8738aec0-3ebd-4015-8245-da589d3520fb" />
+            android:value="" />
         <!--crash时是否 杀掉进程-->
         <meta-data
             android:name="crash_kill"

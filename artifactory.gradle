@@ -1,4 +1,5 @@
 apply plugin: 'maven-publish'
+apply plugin: 'signing'
 
 android {
     //artifactory 加了这个就传上去了
@@ -15,6 +16,7 @@ def projectName = rootProject.name  //分享git是取的项目名
 def projectDirName = rootProject.projectDir.name//def projectName =rootProject.rootDir.name//项目文件夹名
 
 def gitRepo = "github.com/mahongyin"
+def gitUrl = "https://${gitRepo}/Crash"
 def versionName = VERSION_NAME
 def groupName = 'io.github.mahongyin.'+projectName //自行分辨 用项目名还是目录名
 
@@ -33,6 +35,32 @@ afterEvaluate {
                 artifactId moduleName
                 groupId groupName
                 description "lib is a auth with ${projectDir.name}"
+
+                //补齐 Maven Central 要求的最基本元数据：name/url/license/scm/developers
+                pom {
+                    name = moduleName
+                    description = "lib is a auth with ${projectDir.name}"
+                    url = gitUrl
+                    licenses {
+                        license {
+                            name = 'The Apache Software License, Version 2.0'
+                            url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                            distribution = 'repo'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'mahongyin'
+                            name = 'mahongyin'
+                            email = 'mahongyin@users.noreply.github.com' //改成真实邮箱
+                        }
+                    }
+                    scm {
+                        connection = "scm:git:git://${gitRepo}/Crash.git"
+                        developerConnection = "scm:git:ssh://git@${gitRepo}/Crash.git"
+                        url = gitUrl
+                    }
+                }
             }
         }
         repositories {
@@ -62,6 +90,17 @@ afterEvaluate {
 //                url "./repo"
 //            }
 //        }
+    }
+
+    //GPG签名：生成 .asc 签名文件（Maven Central 强制要求，消除 Missing signature 警告）
+    //本地发布时若未配置签名密钥会自动跳过，不影响 publishMavenPublicationToMavenRepository
+    //配置方式：在 ~/.gradle/gradle.properties 里写
+    //   signing.keyId=你的密钥后8位
+    //   signing.password=密钥密码
+    //   signing.secretKeyRingFile=C:/Users/xxx/.gnupg/secring.gpg
+    signing {
+        required { hasProperty("signing.keyId") || hasProperty("signing.secretKeyRingFile") || hasProperty("signing.gnupg.keyName") }
+        sign publishing.publications.release
     }
 }
 
